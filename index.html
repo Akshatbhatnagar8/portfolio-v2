@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Akshat Bhatnagar</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        primary: "#1B3A6B",
+        "primary-light": "#2A5499",
+      },
+      fontFamily: { sans: ["Inter", "sans-serif"] },
+    },
+  },
+}
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet"/>
+<style>
+  * { font-family: 'Inter', sans-serif; }
+  html { scroll-behavior: smooth; }
+
+  /* Modal */
+  #modal-overlay { display: none; }
+  #modal-overlay.open { display: flex; }
+
+  /* Story card */
+  .story-card {
+    cursor: pointer;
+    transition: box-shadow 0.2s, transform 0.2s, border-color 0.2s;
+  }
+  .story-card:hover {
+    box-shadow: 0 8px 32px rgba(27,58,107,0.12);
+    transform: translateY(-2px);
+    border-color: rgba(27,58,107,0.3);
+  }
+
+  /* Filter active state */
+  .filter-btn.active {
+    background: #1B3A6B;
+    color: white;
+    border-color: #1B3A6B;
+  }
+
+  /* Progression track */
+  .prog-step + .prog-step::before {
+    content: "→";
+    margin: 0 6px;
+    color: #94a3b8;
+    font-size: 11px;
+  }
+
+  /* Portfolio card hidden */
+  .pc-card.hidden { display: none; }
+
+  /* Pill */
+  .pill {
+    border-radius: 9999px;
+    padding: 6px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    border: 1.5px solid #e2e8f0;
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .pill:hover { background: #f8fafc; }
+  .pill.active { background: #1B3A6B; color: white; border-color: #1B3A6B; }
+</style>
+</head>
+<body class="bg-white text-[#111827] antialiased">
+
+<!-- NAV -->
+<header id="nav" class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-100">
+  <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+    <span class="text-xl font-black text-primary tracking-tighter">AB</span>
+    <nav class="flex items-center gap-6">
+      <a href="#stories" class="text-sm text-slate-500 hover:text-primary transition-colors font-medium hidden sm:block">Stories</a>
+      <a href="#about" class="text-sm text-slate-500 hover:text-primary transition-colors font-medium hidden sm:block">About</a>
+      <a href="#experience" class="text-sm text-slate-500 hover:text-primary transition-colors font-medium hidden sm:block">Experience</a>
+      <a href="#portfolio" class="text-sm text-slate-500 hover:text-primary transition-colors font-medium hidden sm:block">Portfolio</a>
+      <a href="#education" class="text-sm text-slate-500 hover:text-primary transition-colors font-medium hidden md:block">Education</a>
+      <a href="#contact" class="text-sm font-semibold text-white bg-primary hover:bg-primary-light px-4 py-2 rounded-full transition-colors">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="max-w-6xl mx-auto px-6 pt-16 pb-12">
+  <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-primary/20 text-primary text-xs font-semibold mb-8 bg-primary/5">
+    <span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+    Open to opportunities
+  </div>
+  <h1 class="text-6xl md:text-8xl font-black tracking-tighter text-[#111827] leading-none mb-6">
+    Akshat<br/><span class="text-primary">Bhatnagar</span>
+  </h1>
+
+  <!-- Metrics strip -->
+  <div class="flex flex-wrap gap-x-6 gap-y-2 mb-6">
+    <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">7 Yrs VC</span>
+    <span class="text-xs text-slate-300">·</span>
+    <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">$60M AUM</span>
+    <span class="text-xs text-slate-300">·</span>
+    <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">10+ Investments Led</span>
+    <span class="text-xs text-slate-300">·</span>
+    <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">3 US Exits</span>
+  </div>
+
+  <p class="text-lg md:text-xl text-slate-500 max-w-2xl mb-10 leading-relaxed font-medium">
+    MBA Candidate at IESE Business School. Former Senior Associate at YourNest Venture Capital, one of India's top-rated early-stage funds.
+  </p>
+  <div class="flex flex-wrap gap-3">
+    <a href="#contact" class="flex items-center justify-center rounded-full h-12 px-8 bg-primary hover:bg-primary-light text-white text-sm font-bold transition-colors shadow-sm">
+      Get in Touch
+    </a>
+    <a href="https://www.linkedin.com/in/akshatbhatnagar8" target="_blank" class="flex items-center justify-center gap-2 rounded-full h-12 px-8 border border-slate-200 hover:border-primary text-[#111827] text-sm font-bold transition-colors bg-white">
+      LinkedIn <span class="material-symbols-outlined text-sm leading-none">arrow_outward</span>
+    </a>
+  </div>
+</section>
+
+<!-- STATS STRIP -->
+<div class="border-y border-slate-100 bg-slate-50/60 my-4">
+  <div class="max-w-6xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 divide-x divide-slate-100">
+    <div class="py-7 px-6 text-center">
+      <p class="text-3xl font-black text-primary mb-1">5,000+</p>
+      <p class="text-xs font-semibold text-slate-400 uppercase tracking-widest">Startups Assessed</p>
+    </div>
+    <div class="py-7 px-6 text-center">
+      <p class="text-3xl font-black text-primary mb-1">$60M</p>
+      <p class="text-xs font-semibold text-slate-400 uppercase tracking-widest">Funds Managed</p>
+    </div>
+    <div class="py-7 px-6 text-center">
+      <p class="text-3xl font-black text-primary mb-1">10+</p>
+      <p class="text-xs font-semibold text-slate-400 uppercase tracking-widest">Investments Led</p>
+    </div>
+    <div class="py-7 px-6 text-center">
+      <p class="text-3xl font-black text-primary mb-1">7+</p>
+      <p class="text-xs font-semibold text-slate-400 uppercase tracking-widest">Years in VC</p>
+    </div>
+  </div>
+</div>
+
+<!-- INVESTMENT STORIES -->
+<section class="max-w-6xl mx-auto px-6 py-16" id="stories">
+  <div class="mb-10">
+    <h2 class="text-4xl font-black text-[#111827] mb-3">Investment Stories</h2>
+    <p class="text-slate-500 max-w-xl">Eight investments — breakout exits, active bets, and an honest write-off. Each shaped how I think about founders, markets, and risk.</p>
+  </div>
+
+  <!-- Filters -->
+  <div class="flex flex-wrap gap-2 mb-8" id="story-filters">
+    <button class="pill active" data-filter="all">All (8)</button>
+    <button class="pill" data-filter="active">Active (3)</button>
+    <button class="pill" data-filter="exited">Exited (4)</button>
+    <button class="pill" data-filter="writeoff">Write-off (1)</button>
+  </div>
+
+  <!-- Card Grid -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-5" id="story-grid">
+
+    <!-- Exponent Energy -->
+    <div class="story-card bg-white border border-slate-200 rounded-2xl p-6 flex flex-col gap-3"
+         data-status="active"
+         data-company="Exponent Energy"
+         data-logo="https://www.yournest.in/api/uploads/images/portfolio/5a37ac7e87dc498a9ef8998974593d2b.png"
+         data-sector="EV / Energy · Bengaluru · Fund II &amp; III"
+         data-role-badge="Investment Lead"
+         data-status-badge="Active"
+         data-status-color="blue"
+         data-thesis="India's 3W cargo segment was overlooked by investors chasing passenger EVs. Exponent built refuelling-speed charging — a genuinely different product — backed by deep hardware IP and OEM partnerships."
+         data-role="Investment Lead &amp; Board Observer. Led Series B syndication, monitored MIS and burn against AOP, guided CFO hire."
+         data-outcome="8,000 e^pack orders locked. Series B at INR 6,000 Mn pre-money from Eight Roads (fully subscribed). 32 patents filed."
+         data-learning="Hardware moats are real. Patent density + OEM lock-in creates defensibility pure software rarely achieves at the early stage."
+         data-outcome-color="blue">
+      <div class="flex items-start justify-between gap-3">
+        <img src="https://www.yournest.in/api/uploads/images/portfolio/5a37ac7e87dc498a9ef8998974593d2b.png" alt="Exponent Energy" class="h-8 max-w-[120px] object-contain"/>
+        <span class="text-xs font-semibold bg-blue-50 text-blue-700 px-2.5 py-1 rounded-full whitespace-nowrap flex-shrink-0">Active</span>
+      </div>
+      <div>
+        <h3 class="text-lg font-black text-[#111827]">Exponent Energy</h3>
+        <p class="text-xs text-slate-400 mt-0.5">EV / Energy · Bengaluru · Fund II &amp; III</p>
+      </div>
+      <p class="text-sm text-slate-600 leading-relaxed line-clamp-2">India's 3W cargo segment was overlooked by investors chasing passenger EVs. Exponent built refuelling-speed charging backed by deep hardware IP.</p>
+      <div class="flex items-center justify-between mt-auto pt-2 border-t border-slate-50">
+        <span class="text-xs font-semibold text-primary/70 bg-primary/5 px-2 py-1 rounded-full">Investment Lead</span>
+        <span class="text-xs text-primary font-semibold">Read story →</span>
+      </div>
+    </div>
+
+    <!-- Wiom -->
+    <div class="story-card bg-white border border-slate-200 rounded-2xl p-6 flex flex-col gap-3"
+         data-status="active"
+         data-company="Wiom"
+         data-logo="https://www.yournest.in/api/uploads/images/portfolio/6b671ab0c1494623ab921e388f620f59.png"
+         data-sector="Consumer / Telecom · Gurugram · Fund III"
+         data-role-badge="Investment Lead"
+         data-status-badge="Active"
+         data-status-color="blue"
+         data-thesis="PM-WANI gave Wiom a license telcos structurally can't hold. We backed the regulatory asymmetry before the market consensus caught up — betting that last-mile public Wi-Fi would follow the same buildout as mobile towers."
+         data-role="Investment Lead &amp; Board Observer. Drove oversubscribed Series A syndication, flagged CFO gap early, tracked monthly ARR and city-by-city expansion milestones."
+         data-outcome="12× revenue in 15 months. US$2.5M ARR. Series A oversubscribed. Expanding Delhi → Mumbai → tier-2 cities."
+         data-learning="Regulatory moats can outlast IP moats. The job is finding structural asymmetry before the consensus does — and having the conviction to back it early."
+         data-outcome-color="blue">
+      <div class="flex items-start justify-between gap-3">
+        <img src="https://www.yournest.in/api/uploads/images/portfolio/6b671ab0c1494623ab921e388f620f59.png" alt="Wiom" class="h-8 max-w-[120px] object-contain"/>
+        <span class="text-xs font-semibold bg-blue-50 text-blue-700 px-2.5 py-1 rounded-full whitespace-nowrap flex-shrink-0">Active</span>
+      </div>
+      <div>
+        <h3 class="text-lg font-black text-[#111827]">Wiom</h3>
+        <p class="text-xs text-slate-400 mt-0.5">Consumer / Telecom · Gurugram · Fund III</p>
+      </div>
+      <p class="text-sm text-slate-600 leading-relaxed line-clamp-2">PM-WANI gave Wiom a license telcos structurally can't hold. We backed the regulatory asymmetry before the market caught up.</p>
+      <div class="flex items-center justify-between mt-auto pt-2 border-t border-slate-50">
+        <span class="text-xs font-semibold text-primary/70 bg-primary/5 px-2 py-1 rounded-full">Investment Lead</span>
+        <span class="text-xs text-primary font-semibold">Read story →</span>
+      </div>
+    </div>
+
+    <!-- QpiAI -->
+    <div class="story-card bg-white border border-slate-200 rounded-2xl p-6 flex flex-col gap-3"
+         data-status="active"
+         data-company="QpiAI"
+         data-logo="https://www.yournest.in/api/uploads/images/portfolio/8dbf18459b0c4f7dbcf1b10a1280a8d4.png"
+         data-sector="Quantum / AI · Bengaluru · Fund II"
+         data-role-badge="Investment Lead"
+         data-status-badge="Active"
+         data-status-color="blue"
+         data-thesis="One of the few teams globally building both the platform and application layer for quantum-AI. An inevitable market, a rare team — the bet was on technology depth, with patience required for market timing."
+         data-role="Investment Lead &amp; Board Observer. Developed internal investment thesis, monitored R&amp;D and pilot milestones, shaped fundraising narrative towards institutional investors."
+         data-outcome="Active. Scaling pilots in industrial and defence. One of India's most credible quantum-AI platforms."
+         data-learning="Separate technology risk from market timing risk. QpiAI had low tech risk (world-class team, strong IP) — the thesis accepted high timing risk consciously."
+         data-outcome-color="blue">
+      <div class="flex items-start justify-between gap-3">
+        <img src="https://www.yournest.in/api/uploads/images/portfolio/8dbf18459b0c4f7dbcf1b10a1280a8d4.png" alt="QpiAI" class="h-8 max-w-[120px] object-contain"/>
+        <span class="text-xs font-semibold bg-blue-50 text-blue-700 px-2.5 py-1 rounded-full whitespace-nowrap flex-shrink-0">Active</span>
+      </div>
+      <div>
+        <h3 class="text-lg font-black text-[#111827]">QpiAI</h3>
+        <p class="text-xs text-slate-400 mt-0.5">Quantum / AI · Bengaluru · Fund II</p>
+      </div>
+      <p class="text-sm text-slate-600 leading-relaxed line-clamp-2">One of the few teams globally building both the platform and application layer for quantum-AI. Rare team, inevitable market.</p>
+      <div class="flex items-center justify-between mt-auto pt-2 border-t border-slate-50">
+        <span class="text-xs font-semibold text-primary/70 bg-primary/5 px-2 py-1 rounded-full">Investment Lead</span>
+        <span class="text-xs text-primary font-semibold">Read story →</span>
+      </div>
+    </div>
+
+    <!-- Uniphore -->
+    <div class="story-card bg-white border border-slate-200 rounded-2xl p-6 flex flex-col gap-3"
+         data-status="exited"
+         data-company="Uniphore"
+         data-logo="https://www.yournest.in/api/uploads/images/portfolio/e997fb88a1874e8f848cbcb4c8bacea6.png"
+         data-sector="Enterprise AI · Chennai · Fund I"
+         data-role-badge="Analyst"
+         data-status-badge="Exited · 7.7x MOIC"
+         data-status-color="emerald"
+         data-thesis="Conversational AI for enterprise call centres before 'AI' was a category. After 3 pivots, real PMF with large BPOs who couldn't function without it. John Chambers (ex-Cisco CEO) backing gave rare global credibility."
+         data-role="Analyst. Supported valuation analysis across funding rounds using DCF and market approaches. Contributed to exit structuring and secondary transaction logistics."
+         data-outcome="Exited at 7.7x MOIC. Scaled to SE Asia and USA. Global enterprise conversation-intelligence platform."
+         data-learning="Founders made future access conditional on joining the 2020 secondary. We participated. Liquidity windows in VC are finite — missing them costs more than waiting for a bigger multiple."
+         data-outcome-color="emerald">
+      <div class="flex items-start justify-between gap-3">
+        <img src="https://www.yournest.in/api/uploads/images/portfolio/e997fb88a1874e8f848cbcb4c8bacea6.png" alt="Uniphore" class="h-8 max-w-[120px] object-contain"/>
+        <span class="text-xs font-semibold bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-full whitespace-nowrap flex-shrink-0">Exited · 7.7x</span>
+      </div>
+      <div>
+        <h3 class="text-lg font-black text-[#111827]">Uniphore</h3>
+        <p class="text-xs text-slate-400 mt-0.5">Enterprise AI · Chennai · Fund I</p>
+      </div>
+      <p class="text-sm text-slate-600 leading-relaxed line-clamp-2">Conversational AI for enterprise call centres before "AI" was a category. After 3 pivots, real PMF with BPOs who couldn't function without it.</p>
+      <div class="flex items-center justify-between mt-auto pt-2 border-t border-slate-50">
+        <span class="text-xs font-semibold text-slate-500 bg-slate-100 px-2 py-1 rounded-full">Analyst</span>
+        <span class="text-xs text-primary font-semibold">Read story →</span>
+      </div>
+    </div>
+
+    <!-- Arya.ai -->
+    <div class="story-card bg-white border border-slate-200 rounded-2xl p-6 flex flex-col gap-3"
+         data-status="exited"
+         data-company="Arya.ai"
+         data-logo="https://www.yournest.in/api/uploads/images/portfolio/2c671476f1ec448d998abd90f6c3b61f.png"
+         data-sector="FinTech / AI · Mumbai · Fund I"
+         data-role-badge="Investment Lead"
+         data-status-badge="Exited"
+         data-status-color="emerald"
+         data-thesis="Enterprise AI for BFSI with real institutional customers and a path to 40% EBITDA margins — genuinely rare in India at the time. Explainable AI for compliance-heavy banks was a strong moat."
+         data-role="Investment Lead &amp; Board Observer. Navigated multiple failed term sheets without losing conviction, flagged a founder equity dispute early and pushed for resolution, guided exit banker appointment."
+         data-outcome="Exited. 9x ARR growth YoY. 40% EBITDA margin. PAT positive. 2 patents. Clean exit above entry valuation."
+         data-learning="Governance issues don't self-resolve. Catching the founder equity dispute early and pushing for resolution enabled a clean exit — delayed action would have killed it."
+         data-outcome-color="emerald">
+      <div class="flex items-start justify-between gap-3">
+        <img src="https://www.yournest.in/api/uploads/images/portfolio/2c671476f1ec448d998abd90f6c3b61f.png" alt="Arya.ai" class="h-8 max-w-[120px] object-contain"/>
+        <span class="text-xs font-semibold bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-full whitespace-nowrap flex-shrink-0">Exited</span>
+      </div>
+      <div>
+        <h3 class="text-lg font-black text-[#111827]">Arya.ai</h3>
+        <p class="text-xs text-slate-400 mt-0.5">FinTech / AI · Mumbai · Fund I</p>
+      </div>
+      <p class="text-sm text-slate-600 leading-relaxed line-clamp-2">Enterprise AI for BFSI with 40% EBITDA margins — genuinely rare. Explainable AI for compliance-heavy banks was a strong moat.</p>
+      <div class="flex items-center justify-between mt-auto pt-2 border-t border-slate-50">
+        <span class="text-xs font-semibold text-primary/70 bg-primary/5 px-2 py-1 rounded-full">Investment Lead</span>
+        <span class="text-xs text-primary font-semibold">Read story →</span>
+      </div>
+    </div>
+
+    <!-- SmartQ -->
+    <div class="story-card bg-white border border-slate-200 rounded-2xl p-6 flex flex-col gap-3"
+         data-status="exited"
+         data-company="SmartQ"
+         data-logo="https://www.yournest.in/api/uploads/images/portfolio/f7fd8e3384e74fbf94e2f42d1021f72d.png"
+         data-sector="FoodTech · Bengaluru · Fund I"
+         data-role-badge="Analyst"
+         data-status-badge="Acquired · Compass Group"
+         data-status-color="emerald"
+         data-thesis="Saving 15–45 min per corporate employee per meal — a 'need to have' with exceptional retention across marquee accounts like Compass Group. First-mover in a market with low replication risk."
+         data-role="Analyst. Supported YourNest-assisted bridge rounds to maintain runway, tracked monthly MIS and order volume, contributed to exit transaction management."
+         data-outcome="Acquired by Compass Group — a global food services giant and their own marquee customer. Daily orders: 150 → 150,000."
+         data-learning="The best acquirer is often already your customer. Customer delight is an underrated M&amp;A signal — Compass Group bought what they couldn't afford to lose."
+         data-outcome-color="emerald">
+      <div class="flex items-start justify-between gap-3">
+        <img src="https://www.yournest.in/api/uploads/images/portfolio/f7fd8e3384e74fbf94e2f42d1021f72d.png" alt="SmartQ" class="h-8 max-w-[120px] object-contain"/>
+        <span class="text-xs font-semibold bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-full whitespace-nowrap flex-shrink-0">Acquired</span>
+      </div>
+      <div>
+        <h3 class="text-lg font-black text-[#111827]">SmartQ</h3>
+        <p class="text-xs text-slate-400 mt-0.5">FoodTech · Bengaluru · Fund I</p>
+      </div>
+      <p class="text-sm text-slate-600 leading-relaxed line-clamp-2">Saving 15–45 min per corporate employee per meal. First-mover with exceptional retention — Compass Group acquired what they couldn't afford to lose.</p>
+      <div class="flex items-center justify-between mt-auto pt-2 border-t border-slate-50">
+        <span class="text-xs font-semibold text-slate-500 bg-slate-100 px-2 py-1 rounded-full">Analyst</span>
+        <span class="text-xs text-primary font-semibold">Read story →</span>
+      </div>
+    </div>
+
+    <!-- Argoid -->
+    <div class="story-card bg-white border border-slate-200 rounded-2xl p-6 flex flex-col gap-3"
+         data-status="exited"
+         data-company="Argoid"
+         data-logo="https://www.yournest.in/api/uploads/images/portfolio/6ca605238a134d15a640c39740abeab9.jpg"
+         data-sector="AI / E-Commerce · Singapore · Fund II"
+         data-role-badge="Investment Lead"
+         data-status-badge="Exited"
+         data-status-color="emerald"
+         data-thesis="ML personalisation for e-commerce with distribution potential across SEA and the US. A rare emerging-market AI play with genuine global reach from a Singapore base."
+         data-role="Investment Lead. Led cross-border secondary exit after a downround — managed LP communications, legal structuring, and Singapore entity complexities."
+         data-outcome="Exited via cross-border secondary. Pre-money fell US$12M → US$9M but capital was returned to LPs."
+         data-learning="A managed exit beats a write-off. Executing cleanly under difficult conditions — downround, cross-border, unhappy LPs — is a distinct and learnable skill."
+         data-outcome-color="emerald">
+      <div class="flex items-start justify-between gap-3">
+        <img src="https://www.yournest.in/api/uploads/images/portfolio/6ca605238a134d15a640c39740abeab9.jpg" alt="Argoid" class="h-8 max-w-[120px] object-contain"/>
+        <span class="text-xs font-semibold bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-full whitespace-nowrap flex-shrink-0">Exited</span>
+      </div>
+      <div>
+        <h3 class="text-lg font-black text-[#111827]">Argoid</h3>
+        <p class="text-xs text-slate-400 mt-0.5">AI / E-Commerce · Singapore · Fund II</p>
+      </div>
+      <p class="text-sm text-slate-600 leading-relaxed line-clamp-2">ML personalisation for e-commerce. A rare emerging-market AI play with genuine global reach from a Singapore base.</p>
+      <div class="flex items-center justify-between mt-auto pt-2 border-t border-slate-50">
+        <span class="text-xs font-semibold text-primary/70 bg-primary/5 px-2 py-1 rounded-full">Investment Lead</span>
+        <span class="text-xs text-primary font-semibold">Read story →</span>
+      </div>
+    </div>
+
+    <!-- Koinearth -->
+    <div class="story-card bg-white border border-slate-200 rounded-2xl p-6 flex flex-col gap-3"
+         data-status="writeoff"
+         data-company="Koinearth"
+         data-logo=""
+         data-sector="Blockchain · Bengaluru · Fund II"
+         data-role-badge="Investment Lead"
+         data-status-badge="Write-off"
+         data-status-color="red"
+         data-thesis="Blockchain for B2B supply chain at a moment when enterprise blockchain was gaining traction. Real problem (inventory visibility + invoice financing), credible team, addressable market."
+         data-role="Investment Lead. Monitored pivot decisions, raised governance flags as strategy shifted, managed the acquisition process to minimise LP losses."
+         data-outcome="Written off. Pivoted from supply chain to NFTs, failed to scale, acquired at negligible value."
+         data-learning="Thesis drift toward a hype cycle signals desperation, not conviction. We now pressure-test every pivot against this question explicitly at board level."
+         data-outcome-color="red">
+      <div class="flex items-start justify-between gap-3">
+        <div class="w-8 h-8 rounded-lg bg-slate-200 flex items-center justify-center flex-shrink-0">
+          <span class="text-xs font-black text-slate-500">KE</span>
+        </div>
+        <span class="text-xs font-semibold bg-red-50 text-red-500 px-2.5 py-1 rounded-full whitespace-nowrap flex-shrink-0">Write-off</span>
+      </div>
+      <div>
+        <h3 class="text-lg font-black text-[#111827]">Koinearth</h3>
+        <p class="text-xs text-slate-400 mt-0.5">Blockchain · Bengaluru · Fund II</p>
+      </div>
+      <p class="text-sm text-slate-600 leading-relaxed line-clamp-2">Blockchain for B2B supply chain. Real problem, credible team — but thesis drift toward the NFT hype cycle ended it.</p>
+      <div class="flex items-center justify-between mt-auto pt-2 border-t border-slate-50">
+        <span class="text-xs font-semibold text-primary/70 bg-primary/5 px-2 py-1 rounded-full">Investment Lead</span>
+        <span class="text-xs text-primary font-semibold">Read story →</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="bg-slate-50/60 border-y border-slate-100 py-16" id="about">
+  <div class="max-w-6xl mx-auto px-6">
+    <h2 class="text-4xl font-black text-[#111827] mb-12">About</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-16">
+      <div class="flex flex-col gap-5 text-[15px] text-slate-600 leading-relaxed">
+        <p>With 7 years in early-stage venture capital, I've deployed capital across deep tech, AI/ML, climate, and enterprise SaaS startups across India.</p>
+        <p>At YourNest Venture Capital, I managed two funds with $60M AUM — leading 10+ investments from sourcing through exit, sitting on boards, and working hands-on with founders on strategy, fundraising, and team-building.</p>
+        <p>Currently pursuing my MBA at IESE Business School in Barcelona to complement investment experience with global business strategy and leadership. Active member of the PE &amp; VC club.</p>
+        <div class="flex flex-wrap gap-2 pt-2">
+          <span class="text-xs font-semibold text-slate-600 bg-white border border-slate-200 px-3 py-1.5 rounded-full">Deep Tech</span>
+          <span class="text-xs font-semibold text-slate-600 bg-white border border-slate-200 px-3 py-1.5 rounded-full">AI/ML</span>
+          <span class="text-xs font-semibold text-slate-600 bg-white border border-slate-200 px-3 py-1.5 rounded-full">Enterprise SaaS</span>
+          <span class="text-xs font-semibold text-slate-600 bg-white border border-slate-200 px-3 py-1.5 rounded-full">Climate Tech</span>
+          <span class="text-xs font-semibold text-slate-600 bg-white border border-slate-200 px-3 py-1.5 rounded-full">Early Stage</span>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div class="flex items-start gap-3 p-4 bg-white rounded-xl border border-slate-100">
+          <span class="material-symbols-outlined text-primary text-xl mt-0.5 flex-shrink-0">travel_explore</span>
+          <div><p class="text-sm font-semibold text-[#111827]">Deal Sourcing</p><p class="text-xs text-slate-400 mt-0.5">5,000+ startups across 7 sectors &amp; 3 geographies</p></div>
+        </div>
+        <div class="flex items-start gap-3 p-4 bg-white rounded-xl border border-slate-100">
+          <span class="material-symbols-outlined text-primary text-xl mt-0.5 flex-shrink-0">analytics</span>
+          <div><p class="text-sm font-semibold text-[#111827]">Financial Analysis</p><p class="text-xs text-slate-400 mt-0.5">DCF, market &amp; transaction comps on 26+ companies</p></div>
+        </div>
+        <div class="flex items-start gap-3 p-4 bg-white rounded-xl border border-slate-100">
+          <span class="material-symbols-outlined text-primary text-xl mt-0.5 flex-shrink-0">monitoring</span>
+          <div><p class="text-sm font-semibold text-[#111827]">Portfolio Management</p><p class="text-xs text-slate-400 mt-0.5">Board Observer on 10+ companies</p></div>
+        </div>
+        <div class="flex items-start gap-3 p-4 bg-white rounded-xl border border-slate-100">
+          <span class="material-symbols-outlined text-primary text-xl mt-0.5 flex-shrink-0">handshake</span>
+          <div><p class="text-sm font-semibold text-[#111827]">LP Relations</p><p class="text-xs text-slate-400 mt-0.5">Raised $35M; 200+ LP relationships globally</p></div>
+        </div>
+        <div class="flex items-start gap-3 p-4 bg-white rounded-xl border border-slate-100">
+          <span class="material-symbols-outlined text-primary text-xl mt-0.5 flex-shrink-0">gavel</span>
+          <div><p class="text-sm font-semibold text-[#111827]">Board Governance</p><p class="text-xs text-slate-400 mt-0.5">Investor rights, compliance &amp; statutory reporting</p></div>
+        </div>
+        <div class="flex items-start gap-3 p-4 bg-white rounded-xl border border-slate-100">
+          <span class="material-symbols-outlined text-primary text-xl mt-0.5 flex-shrink-0">exit_to_app</span>
+          <div><p class="text-sm font-semibold text-[#111827]">Exit Execution</p><p class="text-xs text-slate-400 mt-0.5">Secondary &amp; strategic, incl. 3 US exits</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="max-w-6xl mx-auto px-6 py-16" id="experience">
+  <h2 class="text-4xl font-black text-[#111827] mb-12">Experience</h2>
+
+  <!-- IESE -->
+  <div class="flex gap-6 mb-10">
+    <div class="flex flex-col items-center pt-1">
+      <div class="w-3 h-3 rounded-full bg-primary flex-shrink-0"></div>
+      <div class="w-px flex-1 bg-slate-100 mt-2"></div>
+    </div>
+    <div class="pb-10 flex-1">
+      <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-1">
+        <h3 class="text-xl font-black text-[#111827]">IESE Business School</h3>
+        <span class="text-xs text-slate-400">Sep 2025 – Present · Barcelona, Spain</span>
+      </div>
+      <p class="text-sm font-semibold text-primary mb-2">MBA Candidate</p>
+      <p class="text-sm text-slate-500 leading-relaxed">Full-time MBA at one of Europe's top business schools, focusing on Strategy and Entrepreneurship. Active member of the Private Equity &amp; Venture Capital club.</p>
+    </div>
+  </div>
+
+  <!-- YourNest block -->
+  <div class="flex gap-6">
+    <div class="flex flex-col items-center pt-1">
+      <div class="w-3 h-3 rounded-full bg-primary flex-shrink-0"></div>
+      <div class="w-px flex-1 bg-slate-100 mt-2"></div>
+    </div>
+    <div class="flex-1 pb-4">
+      <!-- Company header -->
+      <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-1">
+        <h3 class="text-xl font-black text-[#111827]">YourNest Venture Capital</h3>
+        <span class="text-xs text-slate-400">Jun 2018 – Aug 2025 · India</span>
+      </div>
+      <p class="text-xs text-slate-400 mb-4">CRISIL-rated · $100M AUM · Early-stage VC</p>
+
+      <!-- Progression indicator -->
+      <div class="flex flex-wrap items-center gap-1 mb-8 text-xs font-medium text-slate-400">
+        <span class="prog-step">Analyst IR</span>
+        <span class="prog-step">Analyst IM</span>
+        <span class="prog-step">Associate</span>
+        <span class="prog-step font-bold text-primary">Senior Associate</span>
+      </div>
+
+      <!-- Individual roles -->
+      <div class="flex flex-col gap-8 pl-4 border-l border-slate-100">
+
+        <div>
+          <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-2">
+            <p class="text-base font-bold text-[#111827]">Senior Associate – Investment Management</p>
+            <span class="text-xs text-slate-400">Mar 2024 – Aug 2025</span>
+          </div>
+          <ul class="text-sm text-slate-500 space-y-1.5 list-disc list-inside leading-relaxed">
+            <li>Led deal sourcing, evaluation, and execution across 7 sectors with $20M+ deployed</li>
+            <li>Executed "YourNest SOAR II" — 2,500+ deals received in 2 weeks</li>
+            <li>Board observer on 10 portfolio companies; MIS reviews, next-round fundraises, growth hacking</li>
+            <li>Managed VC syndication with 10+ top-tier India funds</li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-2">
+            <p class="text-base font-bold text-[#111827]">Associate – Investment Management</p>
+            <span class="text-xs text-slate-400">Mar 2022 – Mar 2024</span>
+          </div>
+          <ul class="text-sm text-slate-500 space-y-1.5 list-disc list-inside leading-relaxed">
+            <li>Led partial exit of Ion Energy (US-based) at 0.4x MOIC; supported Uniphore exit at 7.7x MOIC</li>
+            <li>Valuation analysis on 26+ portfolio companies (DCF, market, and transaction approaches)</li>
+            <li>Standardised best practices across portfolio, saving 1+ month in annual audit processes</li>
+            <li>Financial modelling for business plan evaluation, driving 20–30% higher valuations</li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-2">
+            <p class="text-base font-bold text-[#111827]">Analyst – Investment Management</p>
+            <span class="text-xs text-slate-400">Jun 2020 – Mar 2022</span>
+          </div>
+          <ul class="text-sm text-slate-500 space-y-1.5 list-disc list-inside leading-relaxed">
+            <li>Assessed 5,000+ startups; led 10+ investments including 3 overseas deals across 7 sectors deploying $20M+</li>
+            <li>Ideated "YourNest SOAR I" — 1,900+ deals received in 2 weeks (1 year's worth of deal flow)</li>
+            <li>Financial modelling for business plan evaluation, driving 20–30% higher portfolio valuations</li>
+            <li>Supervised ESG adoption and compliance tracking across portfolio</li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-2">
+            <p class="text-base font-bold text-[#111827]">Analyst – Investor Relations</p>
+            <span class="text-xs text-slate-400">Aug 2018 – Jun 2020</span>
+          </div>
+          <ul class="text-sm text-slate-500 space-y-1.5 list-disc list-inside leading-relaxed">
+            <li>Raised $35M from LPs including SIDBI, EDF, family offices, and HNIs</li>
+            <li>Managed 200+ investor relationships and led LP due diligence for 20+ international LPs</li>
+            <li>Prepared quarterly/annual fund reports and led regulatory reporting to SEBI &amp; Trustees</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="bg-slate-50/60 border-y border-slate-100 py-16" id="portfolio">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="mb-10">
+      <h2 class="text-4xl font-black text-[#111827] mb-2">Portfolio</h2>
+      <p class="text-slate-500 text-sm">16 companies across Deep Tech, AI/ML, Climate, and Enterprise SaaS</p>
+    </div>
+    <div class="flex flex-wrap gap-2 mb-8" id="portfolio-filters">
+      <button class="pill active" data-filter="all">All</button>
+      <button class="pill" data-filter="lead">Investment Lead</button>
+      <button class="pill" data-filter="exited">Exited</button>
+      <button class="pill" data-filter="writeoff">Write-off</button>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4" id="portfolio-grid">
+
+      <div class="pc-card bg-white border border-slate-200 rounded-xl p-4 flex flex-col gap-3" data-lead="true" data-exited="false" data-writeoff="false">
+        <div class="h-14 flex items-center justify-center"><img src="https://www.yournest.in/api/uploads/images/portfolio/6b671ab0c1494623ab921e388f620f59.png" alt="Wiom" class="max-h-10 max-w-full object-contain"/></div>
+        <div><p class="font-bold text-sm">Wiom</p><p class="text-xs text-slate-400">Consumer/Telecom</p></div>
+        <span class="text-xs font-semibold bg-primary/8 text-primary px-2 py-0.5 rounded-full self-start">Lead</span>
+      </div>
+
+      <div class="pc-card bg-white border border-slate-200 rounded-xl p-4 flex flex-col gap-3" data-lead="true" data-exited="false" data-writeoff="false">
+        <div class="h-14 flex items-center justify-center"><img src="https://www.yournest.in/api/uploads/images/portfolio/8dbf18459b0c4f7dbcf1b10a1280a8d4.png" alt="QpiAI" class="max-h-10 max-w-full object-contain"/></div>
+        <div><p class="font-bold text-sm">QpiAI</p><p class="text-xs text-slate-400">Quantum/AI</p></div>
+        <span class="text-xs font-semibold bg-primary/8 text-primary px-2 py-0.5 rounded-full self-start">Lead</span>
+      </div>
+
+      <div class="pc-card bg-white border border-slate-200 rounded-xl p-4 flex flex-col gap-3" data-lead="true" data-exited="false" data-writeoff="false">
+        <div class="h-14 flex items-center justify-center"><img src="https://www.yournest.in/api/uploads/images/portfolio/5a37ac7e87dc498a9ef8998974593d2b.png" alt="Exponent Energy" class="max-h-10 max-w-full object-contain"/></div>
+        <div><p class="font-bold text-sm">Exponent Energy</p><p class="text-xs text-slate-400">EV / Energy</p></div>
+        <span class="text-xs font-semibold bg-primary/8 text-primary px-2 py-0.5 rounded-full self-start">Lead</span>
+      </div>
+
+      <div class="pc-card bg-white border border-slate-200 rounded-xl p-4 flex flex-col gap-3" data-lead="true" data-exited="false" data-writeoff="false">
+        <div class="h-14 flex items-center justify-center"><img src="https://www.yournest.in/api/uploads/images/portfolio/689ffcfae05e4ce898324135a06d68c0.png" alt="Cron AI" class="max-h-10 max-w-full object-contain"/></div>
+        <div><p class="font-bold text-sm">Cron AI</p><p class="text-xs text-slate-400">AI/Security</p></div>
+        <span class="text-xs font-semibold bg-primary/8 text-primary px-2 py-0.5 rounded-full self-start">Lead</span>
+      </div>
+
+      <div class="pc-card bg-white border border-slate-200 rounded-xl p-4 flex flex-col gap-3" data-lead="true" data-exited="false" data-writeoff="false">
+        <div class="h-14 flex items-center justify-center"><img src="https://www.yournest.in/api/uploads/images/portfolio/2e34d8fc1494483683fbed1e5c679bec.png" alt="Trezi" class="max-h-10 max-w-full object-contain"/></div>
+        <div><p class="font-bold text-sm">Trezi</p><p class="text-xs text-slate-400">AR/VR</p></div>
+        <span class="text-xs font-semibold bg-primary/8 text-primary px-2 py-0.5 rounded-full self-start">Lead</span>
+      </div>
+
+      <div class="pc-card bg-white border border-slate-200 rounded-xl p-4 flex flex-col gap-3" data-lead="true" data-exited="false" data-writeoff="false">
+        <div class="h-14 flex items-center justify-center"><img src="https://www.yournest.in/api/uploads/images/portfolio/69651c824e684e1584d6895a04eef1eb.png" alt="MapMyCrop" class="max-h-10 max-w-full object-contain"/></div>
+        <div><p class="font-bold text-sm">MapMyCrop</p><p class="text-xs text-slate-400">AgriTech</p></div>
+        <span class="text-xs font-semibold bg-primary/8 text-primary px-2 py-0.5 rounded-full self-start">Lead</span>
+      </div>
+
+      <div class="pc-card bg-white border border-slate-200 rounded-xl p-4 flex flex-col gap-3" data-lead="true" data-exited="false" data-writeoff="false">
+        <div class="h-14 flex items-center justify-center"><img src="https://www.yournest.in/api/uploads/images/portfolio/79109df9f35d4e3eb74048c09a2f1479.png" alt="ThinkMetal" class="max-h-10 max-w-full object-contain"/></div>
+        <div><p class="font-bold text-sm">ThinkMetal</p><p class="text-xs text-slate-400">Manufacturing</p></div>
+        <span class="text-xs font-semibold bg-primary/8 text-primary px-2 py-0.5 rounded-full self-start">Lead</span>
+      </div>
+
+      <div class="pc-card bg-white border border-slate-200 rounded-xl p-4 flex flex-col gap-3" data-lead="true" data-exited="false" data-writeoff="false">
+        <div class="h-14 flex items-center justify-center"><img src="https://www.yournest.in/api/uploads/images/portfolio/f23a64bf7a624b0683c3da604c30354f.png" alt="RuleZero" class="max-h-10 max-w-full object-contain"/></div>
+        <div><p class="font-bold text-sm">RuleZero</p><p class="text-xs text-slate-400">FinTech</p></div>
+        <span class="text-xs font-semibold bg-primary/8 text-primary px-2 py-0.5 rounded-full self-start">Lead</span>
+      </div>
+
+      <div class="pc-card bg-white border border-slate-200 rounded-xl p-4 flex flex-col gap-3" data-lead="true" data-exited="false" data-writeoff="false">
+        <div class="h-14 flex items-center justify-center"><img src="https://www.yournest.in/api/uploads/images/portfolio/7d9ebd6c52154117a29bbb3771da5e51.png" alt="Lightspeed Photonics" class="max-h-10 max-w-full object-contain"/></div>
+        <div><p class="font-bold text-sm">Lightspeed Photonics</p><p class="text-xs text-slate-400">DeepTech</p></div>
+        <span class="text-xs font-semibold bg-primary/8 text-primary px-2 py-0.5 rounded-full self-start">Lead</span>
+      </div>
+
+      <div class="pc-card bg-white border border-slate-200 rounded-xl p-4 flex flex-col gap-3" data-lead="true" data-exited="true" data-writeoff="false">
+        <div class="h-14 flex items-center justify-center"><img src="https://www.yournest.in/api/uploads/images/portfolio/2c671476f1ec448d998abd90f6c3b61f.png" alt="Arya.ai" class="max-h-10 max-w-full object-contain"/></div>
+        <div><p class="font-bold text-sm">Arya.ai</p><p class="text-xs text-slate-400">FinTech/AI</p></div>
+        <div class="flex gap-1.5 flex-wrap">
+          <span class="text-xs font-semibold bg-primary/8 text-primary px-2 py-0.5 rounded-full">Lead</span>
+          <span class="text-xs font-semibold bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full">Exited</span>
+        </div>
+      </div>
+
+      <div class="pc-card bg-white border border-slate-200 rounded-xl p-4 flex flex-col gap-3" data-lead="true" data-exited="partial" data-writeoff="false">
+        <div class="h-14 flex items-center justify-center"><img src="https://www.yournest.in/api/uploads/images/portfolio/aa7ba83648b5428cad946b6a55909230.png" alt="Altergo" class="max-h-10 max-w-full object-contain"/></div>
+        <div><p class="font-bold text-sm">Altergo</p><p class="text-xs text-slate-400">EV/SaaS</p></div>
+        <div class="flex gap-1.5 flex-wrap">
+          <span class="text-xs font-semibold bg-primary/8 text-primary px-2 py-0.5 rounded-full">Lead</span>
+          <span class="text-xs font-semibold bg-orange-50 text-orange-600 px-2 py-0.5 rounded-full">Partial Exit</span>
+        </div>
+      </div>
+
+      <div class="pc-card bg-white border border-slate-200 rounded-xl p-4 flex flex-col gap-3" data-lead="true" data-exited="true" data-writeoff="false">
+        <div class="h-14 flex items-center justify-center"><img src="https://www.yournest.in/api/uploads/images/portfolio/6ca605238a134d15a640c39740abeab9.jpg" alt="Argoid" class="max-h-10 max-w-full object-contain"/></div>
+        <div><p class="font-bold text-sm">Argoid</p><p class="text-xs text-slate-400">AI/E-Commerce</p></div>
+        <div class="flex gap-1.5 flex-wrap">
+          <span class="text-xs font-semibold bg-primary/8 text-primary px-2 py-0.5 rounded-full">Lead</span>
+          <span class="text-xs font-semibold bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full">Exited</span>
+        </div>
+      </div>
+
+      <div class="pc-card bg-white border border-slate-200 rounded-xl p-4 flex flex-col gap-3" data-lead="false" data-exited="true" data-writeoff="false">
+        <div class="h-14 flex items-center justify-center"><img src="https://www.yournest.in/api/uploads/images/portfolio/e997fb88a1874e8f848cbcb4c8bacea6.png" alt="Uniphore" class="max-h-10 max-w-full object-contain"/></div>
+        <div><p class="font-bold text-sm">Uniphore</p><p class="text-xs text-slate-400">Enterprise AI</p></div>
+        <span class="text-xs font-semibold bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full self-start">Exited · 7.7x</span>
+      </div>
+
+      <div class="pc-card bg-white border border-slate-200 rounded-xl p-4 flex flex-col gap-3" data-lead="false" data-exited="true" data-writeoff="false">
+        <div class="h-14 flex items-center justify-center"><img src="https://www.yournest.in/api/uploads/images/portfolio/f7fd8e3384e74fbf94e2f42d1021f72d.png" alt="SmartQ" class="max-h-10 max-w-full object-contain"/></div>
+        <div><p class="font-bold text-sm">SmartQ</p><p class="text-xs text-slate-400">FoodTech</p></div>
+        <span class="text-xs font-semibold bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full self-start">Acquired</span>
+      </div>
+
+      <div class="pc-card bg-white border border-slate-200 rounded-xl p-4 flex flex-col gap-3" data-lead="true" data-exited="false" data-writeoff="true">
+        <div class="h-14 flex items-center justify-center bg-slate-50 rounded-lg"><span class="text-slate-400 font-bold text-lg">SC</span></div>
+        <div><p class="font-bold text-sm">SubCom</p><p class="text-xs text-slate-400">Cybersecurity</p></div>
+        <div class="flex gap-1.5">
+          <span class="text-xs font-semibold bg-primary/8 text-primary px-2 py-0.5 rounded-full">Lead</span>
+          <span class="text-xs font-semibold bg-red-50 text-red-500 px-2 py-0.5 rounded-full">Write-off</span>
+        </div>
+      </div>
+
+      <div class="pc-card bg-white border border-slate-200 rounded-xl p-4 flex flex-col gap-3" data-lead="true" data-exited="false" data-writeoff="true">
+        <div class="h-14 flex items-center justify-center bg-slate-50 rounded-lg"><span class="text-slate-400 font-bold text-lg">KE</span></div>
+        <div><p class="font-bold text-sm">Koinearth</p><p class="text-xs text-slate-400">Blockchain</p></div>
+        <div class="flex gap-1.5">
+          <span class="text-xs font-semibold bg-primary/8 text-primary px-2 py-0.5 rounded-full">Lead</span>
+          <span class="text-xs font-semibold bg-red-50 text-red-500 px-2 py-0.5 rounded-full">Write-off</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="max-w-6xl mx-auto px-6 py-16" id="education">
+  <h2 class="text-4xl font-black text-[#111827] mb-12">Education</h2>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div class="bg-white border border-slate-200 rounded-2xl p-8 flex flex-col items-center text-center">
+      <div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mb-5">
+        <span class="material-symbols-outlined text-2xl text-primary">school</span>
+      </div>
+      <h3 class="text-xl font-bold mb-1">IESE Business School</h3>
+      <p class="text-primary text-sm font-semibold mb-2">MBA</p>
+      <p class="text-slate-400 text-xs">2025 – 2027 · Barcelona, Spain</p>
+    </div>
+    <div class="bg-white border border-slate-200 rounded-2xl p-8 flex flex-col items-center text-center">
+      <div class="w-14 h-14 bg-slate-100 rounded-full flex items-center justify-center mb-5">
+        <span class="material-symbols-outlined text-2xl text-slate-500">verified</span>
+      </div>
+      <h3 class="text-xl font-bold mb-1">ACCA</h3>
+      <p class="text-slate-600 text-sm font-semibold mb-2">Chartered Accountant — Affiliate</p>
+      <p class="text-slate-400 text-xs">Sep 2018 · UK · CPA Equivalent</p>
+    </div>
+    <div class="bg-white border border-slate-200 rounded-2xl p-8 flex flex-col items-center text-center">
+      <div class="w-14 h-14 bg-slate-100 rounded-full flex items-center justify-center mb-5">
+        <span class="material-symbols-outlined text-2xl text-slate-500">account_balance</span>
+      </div>
+      <h3 class="text-xl font-bold mb-1">Christ University</h3>
+      <p class="text-slate-600 text-sm font-semibold mb-2">BBA — Finance &amp; Accountancy</p>
+      <p class="text-slate-400 text-xs">2015 – 2018 · Bengaluru, India</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="bg-slate-50/60 border-t border-slate-100 py-20" id="contact">
+  <div class="max-w-2xl mx-auto px-6 text-center">
+    <h2 class="text-4xl font-black text-[#111827] mb-4">Let's connect</h2>
+    <p class="text-slate-500 mb-10 leading-relaxed">Whether you're a founder, exploring VC opportunities, or just want to talk — I'm always open.</p>
+    <div class="flex flex-col sm:flex-row gap-3 justify-center">
+      <a href="mailto:akshat.bhatnagar@iese.net" class="flex items-center justify-center gap-2 rounded-full h-12 px-7 bg-primary hover:bg-primary-light text-white text-sm font-bold transition-colors">
+        <span class="material-symbols-outlined text-base leading-none">mail</span> Email Me
+      </a>
+      <a href="https://www.linkedin.com/in/akshatbhatnagar8" target="_blank" class="flex items-center justify-center gap-2 rounded-full h-12 px-7 border border-slate-200 hover:border-primary text-[#111827] text-sm font-bold transition-colors bg-white">
+        LinkedIn <span class="material-symbols-outlined text-base leading-none">arrow_outward</span>
+      </a>
+    </div>
+    <p class="text-xs text-slate-300 mt-10">+91 725 966 1585</p>
+  </div>
+</section>
+
+<!-- MODAL OVERLAY -->
+<div id="modal-overlay" class="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm items-center justify-center p-4" onclick="closeModal(event)">
+  <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl" onclick="event.stopPropagation()">
+    <!-- Modal header -->
+    <div id="modal-header" class="border-b border-slate-100 p-6 pb-5">
+      <div class="flex items-start justify-between gap-4 mb-3">
+        <div class="flex items-center gap-3">
+          <div id="modal-logo" class="h-8 max-w-[120px] flex items-center"></div>
+          <div>
+            <h2 id="modal-company" class="text-xl font-black text-[#111827]"></h2>
+            <p id="modal-sector" class="text-xs text-slate-400 mt-0.5"></p>
+          </div>
+        </div>
+        <button onclick="document.getElementById('modal-overlay').classList.remove('open')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center transition-colors flex-shrink-0">
+          <span class="material-symbols-outlined text-slate-500 text-sm leading-none">close</span>
+        </button>
+      </div>
+      <div class="flex gap-2 flex-wrap">
+        <span id="modal-role-badge" class="text-xs font-semibold bg-primary/8 text-primary px-2.5 py-1 rounded-full"></span>
+        <span id="modal-status-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full"></span>
+      </div>
+    </div>
+    <!-- Modal body -->
+    <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div>
+        <p class="text-xs font-bold text-primary uppercase tracking-widest mb-2">Thesis</p>
+        <p id="modal-thesis" class="text-sm text-slate-600 leading-relaxed"></p>
+      </div>
+      <div>
+        <p class="text-xs font-bold text-primary uppercase tracking-widest mb-2">My Role</p>
+        <p id="modal-role" class="text-sm text-slate-600 leading-relaxed"></p>
+      </div>
+      <div id="modal-outcome-box" class="rounded-xl p-4">
+        <p id="modal-outcome-label" class="text-xs font-bold uppercase tracking-widest mb-2"></p>
+        <p id="modal-outcome" class="text-sm text-slate-700 font-medium leading-relaxed"></p>
+      </div>
+      <div class="bg-slate-50 rounded-xl p-4">
+        <p class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Key Learning</p>
+        <p id="modal-learning" class="text-sm text-slate-600 leading-relaxed italic"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Story filter + modal
+  const storyCards = document.querySelectorAll('.story-card');
+  const storyFilters = document.querySelectorAll('#story-filters .pill');
+
+  storyFilters.forEach(btn => {
+    btn.addEventListener('click', () => {
+      storyFilters.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      storyCards.forEach(card => {
+        card.style.display = (f === 'all' || card.dataset.status === f) ? '' : 'none';
+      });
+    });
+  });
+
+  storyCards.forEach(card => {
+    card.addEventListener('click', () => openModal(card));
+  });
+
+  function openModal(card) {
+    const d = card.dataset;
+    document.getElementById('modal-company').textContent = d.company;
+    document.getElementById('modal-sector').textContent = d.sector;
+    document.getElementById('modal-thesis').textContent = d.thesis;
+    document.getElementById('modal-role').innerHTML = d.role;
+    document.getElementById('modal-outcome').textContent = d.outcome;
+    document.getElementById('modal-learning').textContent = d.learning;
+    document.getElementById('modal-role-badge').textContent = d.roleBadge;
+
+    // Status badge
+    const sb = document.getElementById('modal-status-badge');
+    sb.textContent = d.statusBadge;
+    sb.className = 'text-xs font-semibold px-2.5 py-1 rounded-full';
+    if (d.statusColor === 'emerald') sb.classList.add('bg-emerald-50', 'text-emerald-700');
+    else if (d.statusColor === 'red') sb.classList.add('bg-red-50', 'text-red-500');
+    else sb.classList.add('bg-blue-50', 'text-blue-700');
+
+    // Outcome box color
+    const ob = document.getElementById('modal-outcome-box');
+    const ol = document.getElementById('modal-outcome-label');
+    ob.className = 'rounded-xl p-4';
+    if (d.outcomeColor === 'emerald') { ob.classList.add('bg-emerald-50'); ol.className = 'text-xs font-bold text-emerald-700 uppercase tracking-widest mb-2'; ol.textContent = 'Outcome'; }
+    else if (d.outcomeColor === 'red') { ob.classList.add('bg-red-50'); ol.className = 'text-xs font-bold text-red-500 uppercase tracking-widest mb-2'; ol.textContent = 'Outcome'; }
+    else { ob.classList.add('bg-blue-50'); ol.className = 'text-xs font-bold text-blue-700 uppercase tracking-widest mb-2'; ol.textContent = 'Status'; }
+
+    // Logo
+    const logoEl = document.getElementById('modal-logo');
+    if (d.logo) {
+      logoEl.innerHTML = `<img src="${d.logo}" alt="${d.company}" class="max-h-8 max-w-[100px] object-contain"/>`;
+    } else {
+      logoEl.innerHTML = `<div class="w-8 h-8 rounded-lg bg-slate-200 flex items-center justify-center"><span class="text-xs font-black text-slate-500">${d.company.slice(0,2).toUpperCase()}</span></div>`;
+    }
+
+    document.getElementById('modal-overlay').classList.add('open');
+  }
+
+  function closeModal(e) {
+    document.getElementById('modal-overlay').classList.remove('open');
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') document.getElementById('modal-overlay').classList.remove('open');
+  });
+
+  // Portfolio filter
+  const pfBtns = document.querySelectorAll('#portfolio-filters .pill');
+  const pcCards = document.querySelectorAll('.pc-card');
+
+  pfBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      pfBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      pcCards.forEach(card => {
+        const show = f === 'all'
+          || (f === 'lead' && card.dataset.lead === 'true')
+          || (f === 'exited' && (card.dataset.exited === 'true' || card.dataset.exited === 'partial'))
+          || (f === 'writeoff' && card.dataset.writeoff === 'true');
+        card.style.display = show ? '' : 'none';
+      });
+    });
+  });
+</script>
+</body>
+</html>
